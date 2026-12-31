@@ -84,7 +84,7 @@ function visible(data) {
 
 // ---------- widget ----------
 const C = {
-  bg: Color.dynamic(new Color("#F5F2EA"), new Color("#1D1C1A")),
+  bg: Color.dynamic(new Color("#F9DDE6"), new Color("#3A1F2A")),
   ink: Color.dynamic(new Color("#1D1C1A"), new Color("#F5F2EA")),
   soft: Color.dynamic(new Color("#6B675E"), new Color("#A9A498")),
   accent: Color.dynamic(new Color("#2F7D4F"), new Color("#6FCF97")),
@@ -98,13 +98,7 @@ function buildWidget(data) {
   const fam = config.widgetFamily ?? "large";
   const max = { small: 4, medium: 4, large: 11, extraLarge: 11 }[fam] ?? 6;
   const showTally = fam !== "small";
-  const items = visible(data), left = items.filter(it => !stats(it).doneNow).length;
-
-  const head = w.addStack(); head.centerAlignContent();
-  const title = head.addText("To-do"); title.font = Font.boldSystemFont(15); title.textColor = C.ink;
-  head.addSpacer();
-  const count = head.addText(items.length ? (left ? left + " left" : "All done") : ""); count.font = Font.mediumSystemFont(13); count.textColor = left ? C.soft : C.accent;
-  w.addSpacer(8);
+  const items = visible(data);
 
   if (!items.length) {
     const t = w.addText("Nothing yet. Tap to add an item."); t.font = Font.systemFont(13); t.textColor = C.soft;
@@ -115,7 +109,7 @@ function buildWidget(data) {
     icon.imageSize = new Size(15, 15); icon.tintColor = done ? C.accent : C.soft;
     row.addSpacer(6);
     const name = row.addText(it.name); name.font = Font.systemFont(13); name.lineLimit = 1; name.textColor = done ? C.soft : C.ink;
-    if (showTally) { row.addSpacer(); const t = row.addText(tally(it)); t.font = Font.monospacedDigitSystemFont(12, 0); t.textColor = C.soft; }
+    if (showTally) { row.addSpacer(); const t = row.addText(tally(it)); t.font = Font.regularMonospacedSystemFont(12); t.textColor = C.soft; }
     w.addSpacer(5);
   }
   if (items.length > max) { const more = w.addText("+" + (items.length - max) + " more"); more.font = Font.systemFont(12); more.textColor = C.soft; }
